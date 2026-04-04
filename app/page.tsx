@@ -2,15 +2,34 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import {
-  Facebook,
-  BookOpen,
-  Youtube,
-  ShoppingCart,
-  Instagram,
-  ExternalLink,
-  Linkedin,
-} from "lucide-react";
+import { BookOpen, ShoppingCart, ExternalLink } from "lucide-react";
+
+// Brand SVG icons (lucide removed social brand icons in v0.400+)
+const FacebookIcon = ({ className }: { className?: string }) => (
+  <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+  </svg>
+);
+const InstagramIcon = ({ className }: { className?: string }) => (
+  <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+  </svg>
+);
+const YoutubeIcon = ({ className }: { className?: string }) => (
+  <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+    <path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.4a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z" />
+    <polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="#0b1220" />
+  </svg>
+);
+const LinkedinIcon = ({ className }: { className?: string }) => (
+  <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+    <rect width="4" height="12" x="2" y="9" />
+    <circle cx="4" cy="4" r="2" />
+  </svg>
+);
 import { getCookieCountry } from "../lib/client/country";
 
 // --- GA typing (avoid no-explicit-any) ---
@@ -331,7 +350,7 @@ function SocialLinks() {
         className="text-white/70 hover:text-white"
         aria-label="Facebook"
       >
-        <Facebook className="h-5 w-5" />
+        <FacebookIcon className="h-5 w-5" />
       </a>
       <a
         href={INSTAGRAM_URL}
@@ -340,7 +359,7 @@ function SocialLinks() {
         className="text-white/70 hover:text-white"
         aria-label="Instagram"
       >
-        <Instagram className="h-5 w-5" />
+        <InstagramIcon className="h-5 w-5" />
       </a>
       <a
         href={YOUTUBE_URL}
@@ -349,7 +368,7 @@ function SocialLinks() {
         className="text-white/70 hover:text-white"
         aria-label="YouTube"
       >
-        <Youtube className="h-5 w-5" />
+        <YoutubeIcon className="h-5 w-5" />
       </a>
       <a
         href={GOODREADS_URL}
@@ -367,7 +386,7 @@ function SocialLinks() {
         className="text-white/70 hover:text-white"
         aria-label="LinkedIn"
       >
-        <Linkedin className="h-5 w-5" />
+        <LinkedinIcon className="h-5 w-5" />
       </a>
     </div>
   );
@@ -548,7 +567,7 @@ export default function BookWebsiteDesign() {
             </h1>
             <p className="mt-4 max-w-xl text-white/80">
               A hands-on playbook for EPCs and owner-operators to design faster, automate deliverables,
-              reduce clashes, and hand over clean datasets ready for operations.
+              reduce clashes, and deliver clean, operations-ready datasets — from bid to commissioning and beyond.
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <CTA
@@ -742,7 +761,7 @@ export default function BookWebsiteDesign() {
                   rel="noopener noreferrer"
                   onClick={() => track("sample_look_inside_video")}
                 >
-                  <Youtube className="mr-2 h-4 w-4" />
+                  <YoutubeIcon className="mr-2 h-4 w-4" />
                   Watch 60s Look-Inside
                 </Ghost>
               </div>
@@ -767,31 +786,18 @@ export default function BookWebsiteDesign() {
 
               {/* Lead magnet */}
               <Card>
-                <h3 className="text-base font-semibold">Free: Project Kickoff Checklist (PDF)</h3>
+                <h3 className="text-base font-semibold">Free: Project Kickoff Checklist</h3>
                 <p className="mt-2 text-sm text-white/80">
-                  Get a one-page checklist we use to start 3D/BIM projects on the right foot.
+                  Want a one-page checklist for starting 3D/BIM projects on the right foot? Drop us an email and we&apos;ll send it across.
                 </p>
-                <form
-                  action="https://formspree.io/f/yourid" // TODO: replace with your Formspree/ESP endpoint
-                  method="POST"
-                  className="mt-3 flex gap-3 max-w-lg"
+                <a
+                  href={`mailto:${CONTACT_EMAIL}?subject=Checklist%20Request:%203D%2FBIM%20Project%20Kickoff&body=Hi%2C%20I%27d%20like%20the%20free%20Project%20Kickoff%20Checklist%20PDF.`}
+                  className="mt-3 inline-flex items-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold text-white shadow-[0_8px_30px_rgb(2,6,23,0.35)]"
+                  style={{ background: "linear-gradient(135deg,#f97316,#f59e0b)" }}
+                  onClick={() => track("lead_magnet_email")}
                 >
-                  <input
-                    type="email"
-                    name="email"
-                    required
-                    placeholder="Work email"
-                    className="flex-1 rounded-xl bg-white/5 border border-white/10 px-3 py-3 text-sm text-white placeholder-white/50"
-                  />
-                  <button
-                    type="submit"
-                    className="rounded-xl px-4 py-3 text-sm font-semibold text-white shadow-[0_8px_30px_rgb(2,6,23,0.35)]"
-                    style={{ background: "linear-gradient(135deg,#f97316,#f59e0b)" }}
-                    onClick={() => track("lead_magnet_submit")}
-                  >
-                    Get PDF
-                  </button>
-                </form>
+                  Request Checklist →
+                </a>
               </Card>
             </div>
             <Card>
@@ -872,9 +878,9 @@ export default function BookWebsiteDesign() {
       <section id="reviews" className="border-t border-white/10">
         <div className="mx-auto max-w-7xl px-4 py-16">
           <SectionTitle
-            kicker="Social Proof"
+            kicker="Reader Reviews"
             title="What readers say"
-            sub="Independent practitioners and leaders on the playbook"
+            sub="Independent practitioners and leaders share their experience with the playbook."
           />
           <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
             <Card>
@@ -940,7 +946,7 @@ export default function BookWebsiteDesign() {
                       aria-label="Subhra Baran Sengupta on LinkedIn"
                       onClick={() => track("author_sb_linkedin")}
                     >
-                      <Linkedin className="mr-2 h-4 w-4" />
+                      <LinkedinIcon className="mr-2 h-4 w-4" />
                       LinkedIn
                     </Ghost>
                   </div>
@@ -994,7 +1000,7 @@ export default function BookWebsiteDesign() {
                       aria-label="Soumen Roy on LinkedIn"
                       onClick={() => track("author_sr_linkedin")}
                     >
-                      <Linkedin className="mr-2 h-4 w-4" />
+                      <LinkedinIcon className="mr-2 h-4 w-4" />
                       LinkedIn
                     </Ghost>
                   </div>
@@ -1150,9 +1156,9 @@ export default function BookWebsiteDesign() {
           <SectionTitle
             kicker="Articles"
             title="Blog"
-            sub="Implementation notes, case studies, and tool tips."
+            sub="Practical implementation notes, real-world case studies, and actionable tool tips for plant engineering teams."
           />
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
             {blogPosts.map((bp) => (
               <BlogItem key={bp.title} p={bp} />
             ))}
@@ -1193,6 +1199,18 @@ export default function BookWebsiteDesign() {
                 Yes—there are tagging templates, data dictionaries, and KPI dashboards to make handover repeatable.
               </p>
             </Card>
+            <Card>
+              <h3 className="font-semibold">What format is the book available in?</h3>
+              <p className="mt-2 text-white/80 text-sm">
+                Paperback (ISBN 978-93-49311-76-3) via Amazon worldwide, Flipkart, and the White Falcon Publishing store. Kindle/eBook edition also available on Amazon.
+              </p>
+            </Card>
+            <Card>
+              <h3 className="font-semibold">Is it suitable for someone new to BIM?</h3>
+              <p className="mt-2 text-white/80 text-sm">
+                Yes. The book builds from fundamentals—toolchain setup, roles, and governance—before advancing into digital twins and AI/ML. Checklists and templates make it actionable even without prior BIM experience.
+              </p>
+            </Card>
           </div>
         </div>
       </section>
@@ -1203,7 +1221,7 @@ export default function BookWebsiteDesign() {
           <SectionTitle
             kicker="Contact"
             title="Get in Touch"
-            sub="Speaking, consulting, bulk orders, or press enquiries."
+            sub="Speaking engagements, consulting, bulk orders, press enquiries, or just to say hello."
           />
           <div className="flex flex-wrap items-center gap-3">
             <CTA
@@ -1301,7 +1319,7 @@ export default function BookWebsiteDesign() {
       <footer className="border-t border-white/10">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 py-8 sm:flex-row">
           <p className="text-xs text-white/60">
-            © {new Date().getFullYear()} 3D Plant Engineering. All rights reserved.
+            © {new Date().getFullYear()} 3D Plant Engineering. All rights reserved. &nbsp;·&nbsp; v0.0.1
           </p>
           <div className="flex items-center gap-3">
             <img
