@@ -16,6 +16,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.3dplantengineering.com"),
+  verification: { google: "YsqUreLaQPl3_BF9H9gifoHyaDbje6Pdn7MAqBNj2FE" },
   title: {
     default: "Mastering 3D Plant Engineering — Digitalisation & Automation",
     template: "%s | 3D Plant Engineering",
