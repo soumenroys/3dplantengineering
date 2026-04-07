@@ -36,7 +36,10 @@ export const metadata: Metadata = {
   authors: [{ name: "Soumen Roy" }, { name: "S.B. Sengupta" }],
   creator: "Soumen Roy",
   publisher: "3D Plant Engineering",
-  alternates: { canonical: "/" },
+  alternates: {
+    canonical: "/",
+    types: { "application/rss+xml": "https://www.3dplantengineering.com/rss.xml" },
+  },
   openGraph: {
     type: "book",
     url: "https://www.3dplantengineering.com",
