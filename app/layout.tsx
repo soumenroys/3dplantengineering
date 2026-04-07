@@ -77,6 +77,19 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   const gaId = process.env.NEXT_PUBLIC_GA_ID;
 
+  const organizationLd = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: "3D Plant Engineering",
+    url: "https://www.3dplantengineering.com",
+    logo: { "@type": "ImageObject", url: "https://www.3dplantengineering.com/og/og-default.png" },
+    sameAs: [
+      "https://www.linkedin.com/in/sowmenroy/",
+      "https://www.amazon.com/dp/B0F9GXGZ96",
+    ],
+    founder: { "@type": "Person", name: "Soumen Roy", url: "https://soumenroy.com" },
+  };
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Book",
@@ -120,6 +133,10 @@ export default function RootLayout({
         {children}
 
         {/* JSON-LD */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationLd) }}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
