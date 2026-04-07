@@ -1,6 +1,6 @@
 // app/sitemap.ts
 import type { MetadataRoute } from "next";
-import { getAllPosts } from "@/app/lib/posts";
+import { getAllPosts } from "./lib/posts";
 
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL || "https://www.3dplantengineering.com";
