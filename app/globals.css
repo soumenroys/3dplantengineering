@@ -384,3 +384,5 @@ a.card:hover,.card.drill:hover,.card.who:hover,.card.tool:hover,.card.idea:hover
 
 @media (prefers-reduced-motion:reduce){.btn::after{display:none}.card,.chip,.btn,.nav a{transition:none}}
 @media (hover:none){.card{background-image:none}}
+/* Very small phones (320–360px): keep the Menu button on screen */
+@media(max-width:360px){.brand{font-size:14.5px;gap:8px;min-width:0}.brand .mark{width:30px;height:30px}.burger{padding-inline:10px!important;flex-shrink:0}}
