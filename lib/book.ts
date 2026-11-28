@@ -62,6 +62,11 @@ export const OTHER_STORES = [
     url: "https://www.flipkart.com/product/p/itme?pid=9789349311763",
   },
   {
+    name: "Amazon.com",
+    note: "Second Amazon listing (B0F7M239VJ)",
+    url: "https://www.amazon.com/dp/B0F7M239VJ",
+  },
+  {
     name: "White Falcon Publishing",
     note: "Publisher's store",
     url: "https://store.whitefalconpublishing.com/products/mastering-3d-plant-engineering-digitalisation-automation",
