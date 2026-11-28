@@ -58,7 +58,7 @@ export default function BlogIndex() {
           </nav>
           <div className="kick">Articles</div>
           <h1 className="page-h">Blog</h1>
-          <p style={{ color: "var(--ink2)", maxWidth: 680, margin: 0 }}>Implementation notes, case studies, and tool tips.</p>
+          <p style={{ color: "var(--ink2)", maxWidth: 1120, margin: 0 }}>Implementation notes, case studies, and tool tips.</p>
           <div className="posts">
             {posts.map((p) => (
               <Link key={p.slug} href={`/blog/${p.slug}`} className="card post-card rv">

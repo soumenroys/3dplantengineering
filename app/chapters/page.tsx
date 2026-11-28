@@ -23,7 +23,7 @@ export default async function ChaptersIndex({ searchParams }: { searchParams: Pr
         </nav>
         <div className="kick">Table of contents</div>
         <h1 className="page-h">Nine chapters, from fundamentals to Industry 4.0</h1>
-        <p className="lead" style={{ color: "var(--ink2)", maxWidth: 720 }}>
+        <p className="lead" style={{ color: "var(--ink2)", maxWidth: 1120 }}>
           Each chapter below has its own page with a summary, the key ideas, every section heading and a figure from {BOOK.short}.
         </p>
 
