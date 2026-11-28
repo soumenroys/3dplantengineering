@@ -18,7 +18,7 @@ export async function generateMetadata(
   if (!post) return {};
 
   return {
-    title: `${post.title} — 3D Plant Engineering`,
+    title: post.title,
     description: post.excerpt,
     openGraph: {
       title: `${post.title} — 3D Plant Engineering`,

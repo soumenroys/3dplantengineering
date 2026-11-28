@@ -79,7 +79,7 @@ export default function Book3D() {
         </div>
         <div className="face back">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={BOOK.back} alt="Back cover with highlights and author bios" width={836} height={1234} />
+          <img src={BOOK.back} alt="Back cover with highlights and author bios" width={836} height={1234} loading="lazy" decoding="async" />
         </div>
         <div className="spine">
           <span>MASTERING 3D PLANT ENGINEERING · SENGUPTA &amp; ROY</span>

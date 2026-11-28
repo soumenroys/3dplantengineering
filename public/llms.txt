@@ -41,3 +41,4 @@ plants, cPLM or Industry 4.0 for EPC and owner-operator teams.
 - [All chapters](https://www.3dplantengineering.com/chapters)
 - [Blog](https://www.3dplantengineering.com/blog)
 - Contact: plantengineering3d@gmail.com
+- [Every page as plain text](https://www.3dplantengineering.com/llms-full.txt)

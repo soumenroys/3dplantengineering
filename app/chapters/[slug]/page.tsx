@@ -13,11 +13,27 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const c = CHAPTERS.find((x) => x.slug === slug);
   if (!c) return {};
+  // Search results show about 155 characters: keep whole sentences up to that length,
+  // and cut a long sentence at a word boundary if one sentence alone is too short.
+  const short = (() => {
+    let out = "";
+    for (const sent of c.summary.match(/[^.!?]+[.!?]+/g) ?? [c.summary]) {
+      if ((out + sent).trim().length <= 158) { out += sent; continue; }
+      if (out.trim().length < 100) out = (out + sent).slice(0, 155).replace(/\s+\S*$/, "") + "…";
+      break;
+    }
+    return out.trim();
+  })();
   return {
-    title: `Chapter ${c.n}: ${c.title}`,
-    description: c.summary,
+    title: `Ch. ${c.n}: ${c.title}`,
+    description: short,
     alternates: { canonical: `/chapters/${c.slug}` },
-    openGraph: { title: `Chapter ${c.n}: ${c.title}`, description: c.summary, url: `${SITE_URL}/chapters/${c.slug}` },
+    openGraph: {
+      title: `Chapter ${c.n}: ${c.title}`,
+      description: short,
+      url: `${SITE_URL}/chapters/${c.slug}`,
+      images: [{ url: "/og/og-default.png", width: 1200, height: 630, alt: "Mastering 3D Plant Engineering, Digitalisation & Automation" }],
+    },
   };
 }
 
