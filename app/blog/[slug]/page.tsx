@@ -18,7 +18,7 @@ export async function generateMetadata(
   if (!post) return {};
 
   return {
-    title: `${post.title} — 3D Plant Engineering`,
+    title: post.title,
     description: post.excerpt,
     openGraph: {
       title: `${post.title} — 3D Plant Engineering`,
@@ -64,7 +64,7 @@ export default async function BlogPost(
     "dateModified": post.date,
     "url": `${SITE_URL}/blog/${post.slug}`,
     "image": `${SITE_URL}/og/og-default.png`,
-    "author": { "@type": "Person", "name": "Soumen Roy", "url": "https://soumenroy.com" },
+    "author": { "@type": "Person", "name": "Soumen Roy", "url": "https://www.soumenroy.com" },
     "publisher": {
       "@type": "Organization",
       "name": "3D Plant Engineering",
@@ -85,22 +85,27 @@ export default async function BlogPost(
   };
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-16 text-white">
+    <section className="sec">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
-      <p className="text-xs text-white/60">{formatDateDDMMYYYY(post.date)}</p>
-      <h1 className="mt-2 text-3xl md:text-4xl font-bold">{post.title}</h1>
-
-      <div
-        className="prose prose-invert mt-6 max-w-none"
-        dangerouslySetInnerHTML={{ __html: post.content }}
-      />
-
-      <div className="mt-10">
-        <Link href="/blog" className="text-sm text-orange-300 underline">
-          ← Back to Blog
-        </Link>
+      <div className="wrap article">
+        <nav className="crumbs" aria-label="Breadcrumb">
+          <Link href="/">Home</Link> <span>/</span> <Link href="/blog">Blog</Link>
+        </nav>
+        <time dateTime={post.date} className="mono" style={{ fontSize: 12, color: "var(--muted)" }}>{formatDateDDMMYYYY(post.date)}</time>
+        <h1 className="page-h">{post.title}</h1>
+        <div className="prose-site" style={{ marginTop: 20 }} dangerouslySetInnerHTML={{ __html: post.content }} />
+        <div className="card" style={{ padding: 20, marginTop: 34, display: "flex", flexWrap: "wrap", gap: 12, alignItems: "center", justifyContent: "space-between" }}>
+          <span style={{ fontWeight: 700 }}>Go deeper in the book: nine chapters on 3D plant engineering.</span>
+          <span style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+            <Link className="btn ghost" href="/chapters">Chapters</Link>
+            <Link className="btn pri" href="/#buy">Buy the book</Link>
+          </span>
+        </div>
+        <div style={{ marginTop: 22 }}>
+          <Link href="/blog" style={{ color: "var(--accent)", fontWeight: 600 }}>← Back to Blog</Link>
+        </div>
       </div>
-    </div>
+    </section>
   );
 }

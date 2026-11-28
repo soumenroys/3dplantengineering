@@ -7,7 +7,8 @@
     "build": "next build",
     "postbuild": "node scripts/ping-sitemap.mjs",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "llms:full": "SITE=https://www.3dplantengineering.com TITLE=\"Mastering 3D Plant Engineering\" node scripts/build-llms-full.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.544.0",

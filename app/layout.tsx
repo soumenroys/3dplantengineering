@@ -1,165 +1,130 @@
 // app/layout.tsx
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Plus_Jakarta_Sans, Newsreader, JetBrains_Mono } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
+import SiteHeader from "@/components/SiteHeader";
+import SiteFooter from "@/components/SiteFooter";
+import Fx from "@/components/Fx";
+import HoverFx from "@/components/HoverFx";
+import { AMAZON, BOOK, CHAPTERS, PORTFOLIO_URL, SITE_URL, SOCIAL } from "@/lib/book";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const display = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-display", display: "swap" });
+const serif = Newsreader({ subsets: ["latin"], style: ["italic"], variable: "--font-serif", display: "swap" });
+const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.3dplantengineering.com"),
+  metadataBase: new URL(SITE_URL),
   verification: { google: "YsqUreLaQPl3_BF9H9gifoHyaDbje6Pdn7MAqBNj2FE" },
   title: {
-    default: "Mastering 3D Plant Engineering — Digitalisation & Automation",
+    default: "Mastering 3D Plant Engineering, Digitalisation & Automation — the book",
     template: "%s | 3D Plant Engineering",
   },
   description:
-    "Official website for the book 'Mastering 3D Plant Engineering, Digitalisation & Automation' by Soumen Roy & S.B. Sengupta — learnings, case studies, and where to buy.",
+    "Official website of 'Mastering 3D Plant Engineering, Digitalisation & Automation' by S. B. Sengupta and Soumen Roy. Nine chapters from 3D models and intelligent P&IDs to LiDAR, GPR, digital twins, cPLM and Industry 4.0. Buy on Amazon in 15 countries, Flipkart and White Falcon Publishing.",
   keywords: [
     "3D Plant Engineering",
     "Digitalisation",
     "Automation",
     "Industry 4.0",
-    "Industry 5.0",
     "BIM",
     "Digital Twin",
+    "LiDAR",
+    "Photogrammetry",
+    "Ground Penetrating Radar",
+    "cPLM",
+    "ISO 19650",
     "Soumen Roy",
-    "S.B. Sengupta",
+    "S. B. Sengupta",
   ],
-  authors: [{ name: "Soumen Roy" }, { name: "S.B. Sengupta" }],
-  creator: "Soumen Roy",
-  publisher: "3D Plant Engineering",
+  authors: [{ name: "S. B. Sengupta" }, { name: "Soumen Roy", url: PORTFOLIO_URL }],
+  creator: "S. B. Sengupta and Soumen Roy",
+  publisher: BOOK.publisher,
   alternates: {
     canonical: "/",
-    types: { "application/rss+xml": "https://www.3dplantengineering.com/rss.xml" },
+    types: { "application/rss+xml": `${SITE_URL}/rss.xml` },
   },
   openGraph: {
     type: "book",
-    url: "https://www.3dplantengineering.com",
+    url: SITE_URL,
     siteName: "3D Plant Engineering",
-    title: "Mastering 3D Plant Engineering — Digitalisation & Automation",
-    description:
-      "Practical guide to BIM, digital twins, and automation for EPCs & owner-operators.",
-    images: [
-      {
-        url: "/og/og-default.png",
-        width: 1200,
-        height: 630,
-        alt: "Mastering 3D Plant Engineering — Book Cover",
-      },
-    ],
+    title: "Mastering 3D Plant Engineering, Digitalisation & Automation",
+    description: "From intelligent 3D models to LiDAR, GPR, digital twins and Industry 4.0, in nine chapters.",
+    images: [{ url: "/og/og-default.png", width: 1200, height: 630, alt: "Mastering 3D Plant Engineering — book cover" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Mastering 3D Plant Engineering",
-    description:
-      "Explore the official site of the book by Soumen Roy & S.B. Sengupta. Read highlights, download a sample, and find purchase links.",
+    description: "The book by S. B. Sengupta and Soumen Roy. Chapters, sample, and where to buy.",
     images: ["/og/og-default.png"],
   },
   robots: { index: true, follow: true },
-  icons: { icon: "/favicon.ico", apple: "/apple-touch-icon.png" },
+  icons: { icon: "/favicon.ico" },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0b1220",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#F3F5F8" },
+    { media: "(prefers-color-scheme: dark)", color: "#070C16" },
+  ],
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{ children: React.ReactNode }>) {
+// Light is the default; a saved choice wins. Runs before paint, so no flash.
+const THEME_INIT = `try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;document.documentElement.classList.add('fx')}catch(e){}`;
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const gaId = process.env.NEXT_PUBLIC_GA_ID;
 
-  const organizationLd = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: "3D Plant Engineering",
-    url: "https://www.3dplantengineering.com",
-    logo: { "@type": "ImageObject", url: "https://www.3dplantengineering.com/og/og-default.png" },
-    sameAs: [
-      "https://www.linkedin.com/in/sowmenroy/",
-      "https://www.amazon.com/dp/B0F9GXGZ96",
-    ],
-    founder: { "@type": "Person", name: "Soumen Roy", url: "https://soumenroy.com" },
-  };
-
-  const jsonLd = {
+  const bookLd = {
     "@context": "https://schema.org",
     "@type": "Book",
-    name: "Mastering 3D Plant Engineering — Digitalisation & Automation",
-    isbn: "978-93-49311-76-3",
-    bookEdition: "Paperback",
+    "@id": `${SITE_URL}/#book`,
+    name: BOOK.title,
+    inLanguage: "en",
+    sameAs: [`https://www.amazon.in/dp/${BOOK.asin}`, "https://www.amazon.com/dp/B0F7M239VJ", "https://www.flipkart.com/product/p/itme?pid=9789349311763"],
+    hasPart: CHAPTERS.map((c) => ({ "@type": "Chapter", position: c.n, name: c.title, url: `${SITE_URL}/chapters/${c.slug}` })),
+    isbn: BOOK.isbn,
+    bookFormat: "https://schema.org/Paperback",
     author: [
-      {
-        "@type": "Person",
-        name: "Subhra Baran Sengupta",
-        sameAs: "https://www.linkedin.com/in/subhra-sengupta-6aa3512a/",
-      },
-      {
-        "@type": "Person",
-        name: "Soumen Roy",
-        sameAs: "https://www.linkedin.com/in/sowmenroy/",
-      },
+      { "@type": "Person", name: "Subhra Baran Sengupta", sameAs: "https://www.linkedin.com/in/subhra-sengupta-6aa3512a/" },
+      { "@type": "Person", "@id": `${PORTFOLIO_URL}/#person`, name: "Soumen Roy", url: PORTFOLIO_URL, sameAs: ["https://www.linkedin.com/in/sowmenroy/", PORTFOLIO_URL] },
     ],
-    publisher: {
-      "@type": "Organization",
-      name: "White Falcon Publishing",
-    },
-    url: "https://www.3dplantengineering.com",
-    image: "https://www.3dplantengineering.com/og/og-default.png",
-    workExample: [
-      {
-        "@type": "Book",
-        bookFormat: "EBook",
-        url: "https://www.amazon.com/dp/B0F9GXGZ96",
-      },
-    ],
-    about:
-      "Data-centric engineering, BIM, digital twins, AI/ML, handover data, EPC delivery",
+    publisher: { "@type": "Organization", name: BOOK.publisher },
+    url: SITE_URL,
+    image: `${SITE_URL}/images/cover.jpg`,
+    about: ["3D plant engineering", "Plant design", "BIM", "Intelligent P&ID", "Digitalization", "Photogrammetry", "LiDAR", "Ground penetrating radar", "Digital twin", "Document management", "Capital project lifecycle management (cPLM)", "ISO 19650", "Industry 4.0"],
+    offers: AMAZON.map((a) => ({ "@type": "Offer", url: `https://www.${a.domain}/dp/${BOOK.asin}`, seller: { "@type": "Organization", name: `Amazon ${a.name}` } })),
+  };
+
+  const siteLd = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "3D Plant Engineering",
+    url: SITE_URL,
+    sameAs: [SOCIAL.linkedin, SOCIAL.youtube, SOCIAL.instagram, SOCIAL.facebook, SOCIAL.goodreads],
   };
 
   return (
-    <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-[#0b1220]`}
-      >
-        {children}
+    <html lang="en" data-theme="light" suppressHydrationWarning className={`${display.variable} ${serif.variable} ${mono.variable}`}>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT }} />
+      </head>
+      <body suppressHydrationWarning>
+        <a href="#main" className="sr-only">Skip to content</a>
+        <SiteHeader />
+        <main id="main">{children}</main>
+        <SiteFooter />
+        <Fx />
+        <HoverFx />
 
-        {/* JSON-LD */}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationLd) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(bookLd) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteLd) }} />
 
-        {/* Google Analytics (renders only if GA ID is set) */}
         {gaId && (
           <>
-            <Script
-              src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
-              strategy="afterInteractive"
-            />
+            <Script src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} strategy="afterInteractive" />
             <Script id="ga-init" strategy="afterInteractive">
-              {`
-                window.dataLayer = window.dataLayer || [];
-                function gtag(){dataLayer.push(arguments);}
-                gtag('js', new Date());
-                gtag('config', '${gaId}', {
-                  anonymize_ip: true,
-                  allow_google_signals: false,
-                  send_page_view: true
-                });
-              `}
+              {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${gaId}',{anonymize_ip:true,allow_google_signals:false,send_page_view:true});`}
             </Script>
           </>
         )}
