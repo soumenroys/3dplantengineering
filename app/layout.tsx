@@ -7,7 +7,7 @@ import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Fx from "@/components/Fx";
 import HoverFx from "@/components/HoverFx";
-import { AMAZON, BOOK, PORTFOLIO_URL, SITE_URL, SOCIAL } from "@/lib/book";
+import { AMAZON, BOOK, CHAPTERS, PORTFOLIO_URL, SITE_URL, SOCIAL } from "@/lib/book";
 
 const display = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-display", display: "swap" });
 const serif = Newsreader({ subsets: ["latin"], style: ["italic"], variable: "--font-serif", display: "swap" });
@@ -78,17 +78,21 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   const bookLd = {
     "@context": "https://schema.org",
     "@type": "Book",
+    "@id": `${SITE_URL}/#book`,
     name: BOOK.title,
+    inLanguage: "en",
+    sameAs: [`https://www.amazon.in/dp/${BOOK.asin}`, "https://www.amazon.com/dp/B0F7M239VJ", "https://www.flipkart.com/product/p/itme?pid=9789349311763"],
+    hasPart: CHAPTERS.map((c) => ({ "@type": "Chapter", position: c.n, name: c.title, url: `${SITE_URL}/chapters/${c.slug}` })),
     isbn: BOOK.isbn,
     bookFormat: "https://schema.org/Paperback",
     author: [
       { "@type": "Person", name: "Subhra Baran Sengupta", sameAs: "https://www.linkedin.com/in/subhra-sengupta-6aa3512a/" },
-      { "@type": "Person", name: "Soumen Roy", url: PORTFOLIO_URL, sameAs: ["https://www.linkedin.com/in/sowmenroy/", PORTFOLIO_URL] },
+      { "@type": "Person", "@id": `${PORTFOLIO_URL}/#person`, name: "Soumen Roy", url: PORTFOLIO_URL, sameAs: ["https://www.linkedin.com/in/sowmenroy/", PORTFOLIO_URL] },
     ],
     publisher: { "@type": "Organization", name: BOOK.publisher },
     url: SITE_URL,
     image: `${SITE_URL}/images/cover.jpg`,
-    about: "3D plant engineering, BIM, digitalization, digital twins, document management, capital project lifecycle management, Industry 4.0",
+    about: ["3D plant engineering", "Plant design", "BIM", "Intelligent P&ID", "Digitalization", "Photogrammetry", "LiDAR", "Ground penetrating radar", "Digital twin", "Document management", "Capital project lifecycle management (cPLM)", "ISO 19650", "Industry 4.0"],
     offers: AMAZON.map((a) => ({ "@type": "Offer", url: `https://www.${a.domain}/dp/${BOOK.asin}`, seller: { "@type": "Organization", name: `Amazon ${a.name}` } })),
   };
 

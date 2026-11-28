@@ -39,9 +39,22 @@ export default async function ChapterPage({ params }: { params: Promise<{ slug: 
     ],
   };
 
+  const chapterLd = {
+    "@context": "https://schema.org",
+    "@type": "Chapter",
+    name: c.title,
+    position: c.n,
+    description: c.summary,
+    url: `${SITE_URL}/chapters/${c.slug}`,
+    image: `${SITE_URL}${c.figure.src}`,
+    about: c.sections,
+    isPartOf: { "@type": "Book", "@id": `${SITE_URL}/#book`, name: BOOK.title, isbn: BOOK.isbn },
+  };
+
   return (
     <section className="sec">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(chapterLd) }} />
       <div className="wrap">
         <nav className="crumbs" aria-label="Breadcrumb">
           <Link href="/">Home</Link> <span>/</span> <Link href="/chapters">Chapters</Link> <span>/</span> <span>Chapter {c.n}</span>

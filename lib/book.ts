@@ -3,7 +3,7 @@
 // final manuscript (9 chapters); store links are the ones the site already used.
 
 export const SITE_URL = "https://www.3dplantengineering.com";
-export const PORTFOLIO_URL = "https://www.soumenroy.com";
+export const PORTFOLIO_URL = "https://soumenroy.com";
 
 export const BOOK = {
   title: "Mastering 3D Plant Engineering, Digitalisation & Automation",
