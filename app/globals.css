@@ -333,3 +333,55 @@ html.fx .ch.rv.fade,.ch.fade{opacity:.28}
 .sitemap .cols>div{min-width:0}
 .sitemap a{overflow-wrap:anywhere}
 .stores a:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow:0 8px 18px color-mix(in srgb,var(--accent) 20%,transparent)}
+
+/* ── Hover polish (same family as soumenroy.com) ─────────────────────────
+   Buttons lift with a glow and a sweeping sheen; chips and capsules lift and
+   take the accent; menu items grow an underline; cards and list items pick
+   up a cursor-following spotlight (--mx/--my from components/HoverFx.tsx). */
+:root{--hfx-glow:color-mix(in srgb,var(--accent) 28%,transparent);--hfx-spot:color-mix(in srgb,var(--accent) 14%,transparent)}
+.btn{position:relative;overflow:hidden;isolation:isolate}
+.btn::after{content:"";position:absolute;inset:-2px auto -2px -60%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.4),transparent);transform:skewX(-18deg);opacity:0;pointer-events:none;z-index:1}
+.btn:hover::after{opacity:1;animation:hfx-sheen .75s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes hfx-sheen{to{transform:skewX(-18deg) translateX(420%)}}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 28px var(--hfx-glow)}
+.btn.ghost:hover{background-image:radial-gradient(140px circle at var(--mx,50%) var(--my,50%),var(--hfx-spot),transparent 70%)}
+.btn:active,.chip:active,.stores a:active,.card:active{transform:scale(.97)}
+
+.chip{transition:transform .22s cubic-bezier(.2,.7,.2,1),box-shadow .22s,border-color .22s,color .22s,background-color .22s}
+.chip:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow:0 8px 18px var(--hfx-glow);background-image:radial-gradient(90px circle at var(--mx,50%) var(--my,50%),var(--hfx-spot),transparent 70%)}
+.chip.pop{cursor:default}
+.chip.pop:hover{transform:translateY(-2px) rotate(-1.5deg)}
+
+.nav a,.nav button{position:relative;transition:background-color .25s,color .25s,transform .25s}
+.nav a:not(.cta)::after{content:"";position:absolute;left:50%;right:50%;bottom:4px;height:2px;border-radius:2px;background:var(--gold);transition:left .3s cubic-bezier(.2,.7,.2,1),right .3s cubic-bezier(.2,.7,.2,1)}
+.nav a:not(.cta):hover::after,.nav a[aria-current="page"]::after{left:14px;right:14px}
+.nav a:hover,.nav button:hover{transform:translateY(-1px)}
+.nav .cta{overflow:hidden}
+.nav .cta:hover{box-shadow:0 8px 20px var(--hfx-glow)}
+
+/* Cards: lift, accent edge and a spotlight that follows the cursor */
+.card{transition:transform .28s cubic-bezier(.2,.7,.2,1),box-shadow .28s,border-color .28s;background-image:radial-gradient(260px circle at var(--mx,-999px) var(--my,-999px),var(--hfx-spot),transparent 70%)}
+a.card:hover,.card.drill:hover,.card.who:hover,.card.tool:hover,.card.idea:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 16px 34px var(--hfx-glow)}
+.card.drill{display:block;text-decoration:none;color:inherit;cursor:pointer}
+.card.drill .go{font:600 12px var(--mono);color:var(--accent);opacity:.75;transition:opacity .2s,transform .2s;display:inline-block}
+.card.drill:hover .go{opacity:1;transform:translateX(4px)}
+.tri .card.drill{display:flex}
+
+/* Lists and other controls */
+.stores a{transition:transform .22s cubic-bezier(.2,.7,.2,1),box-shadow .22s,border-color .22s}
+.stores a:hover em{display:inline-block;animation:hfx-wave .6s ease}
+@keyframes hfx-wave{30%{transform:rotate(-12deg) scale(1.15)}60%{transform:rotate(8deg) scale(1.1)}}
+.layer-list button:hover{transform:translateX(4px);border-color:var(--accent)}
+.layer-list button:hover i{background:var(--accent);color:var(--accent-ink)}
+.scene .hot .ring{transform-box:fill-box;transform-origin:center}
+.scene .hot:hover .ring{transform:scale(1.18)}
+.sec-list li{transition:transform .22s,border-color .22s,box-shadow .22s;background-image:radial-gradient(200px circle at var(--mx,-999px) var(--my,-999px),var(--hfx-spot),transparent 70%)}
+.sec-list li:hover{transform:translateX(6px);border-color:var(--accent);box-shadow:0 8px 18px var(--hfx-glow)}
+.faq details{transition:border-color .2s,transform .2s}
+.faq details:hover{border-color:var(--accent)}
+.sitemap a{transition:color .2s,transform .2s}
+.sitemap a:hover{transform:translateX(3px)}
+.facts .fact{transition:transform .25s,box-shadow .25s,border-color .25s}
+
+@media (prefers-reduced-motion:reduce){.btn::after{display:none}.card,.chip,.btn,.nav a{transition:none}}
+@media (hover:none){.card{background-image:none}}

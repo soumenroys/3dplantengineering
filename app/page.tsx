@@ -5,7 +5,7 @@ import Explorer from "@/components/Explorer";
 import Frameworks from "@/components/Frameworks";
 import ChapterExplorer from "@/components/ChapterExplorer";
 import BuyPanel, { MobileBuyBar } from "@/components/BuyPanel";
-import { AUDIENCE, AUTHORS, BOOK, FAQ, FOREWORD, PORTFOLIO_URL, SECTORS, SOCIAL } from "@/lib/book";
+import { AUDIENCE, AUTHORS, BOOK, CHAPTERS, FAQ, FOREWORD, PORTFOLIO_URL, SECTORS, SOCIAL } from "@/lib/book";
 import { getAllPosts } from "./lib/posts";
 
 const HIGHLIGHTS = [
@@ -22,6 +22,11 @@ const HIGHLIGHTS = [
   "Understand where AI, ML, NLP, RPA and blockchain fit",
   "Carry the as-built model into operation and maintenance",
 ];
+
+const HL_CH = [5, 2, 1, 3, 4, 6, 6, 7, 8, 9, 9, 9];
+const IDEA_CH = [1, 3, 5];
+const AUD_CH = [2, 8, 1, 6];
+const chap = (n: number) => CHAPTERS[n - 1];
 
 const IDEAS = [
   {
@@ -128,40 +133,45 @@ export default function Home() {
             serves the plant for life.
           </p>
           <div className="tri" style={{ marginTop: 26 }}>
-            {IDEAS.map((x) => (
-              <div key={x.h} className="card tool rv">
+            {IDEAS.map((x, i) => (
+              <Link key={x.h} href={`/chapters/${chap(IDEA_CH[i]).slug}`} className="card tool rv drill">
                 <h3>{x.h}</h3>
                 <p className="note" style={{ minHeight: 0 }}>
                   {x.p}
                 </p>
-              </div>
+                <span className="go">Chapter {IDEA_CH[i]}: {chap(IDEA_CH[i]).short} →</span>
+              </Link>
             ))}
           </div>
 
           <h3 style={{ margin: "40px 0 0", fontSize: 20, letterSpacing: "-.02em" }}>What the book helps you do</h3>
           <div className="four" style={{ gridTemplateColumns: "repeat(auto-fit,minmax(260px,1fr))" }}>
             {HIGHLIGHTS.map((h, i) => (
-              <div key={h} className="card who rv" style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
+              <Link key={h} href={`/chapters/${chap(HL_CH[i]).slug}`} className="card who rv drill" style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
                 <span className="mono" style={{ color: "var(--warm)", fontWeight: 700, fontSize: 12, marginTop: 2 }}>
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <span style={{ color: "var(--ink)", fontSize: 14.5 }}>{h}</span>
-              </div>
+                <span style={{ display: "grid", gap: 4 }}>
+                  <span style={{ color: "var(--ink)", fontSize: 14.5 }}>{h}</span>
+                  <span className="go">Chapter {HL_CH[i]} →</span>
+                </span>
+              </Link>
             ))}
           </div>
 
           <h3 style={{ margin: "40px 0 0", fontSize: 20, letterSpacing: "-.02em" }}>Who it is for</h3>
           <div className="four">
-            {AUDIENCE.map((a) => (
-              <div key={a.t} className="card who rv">
+            {AUDIENCE.map((a, i) => (
+              <Link key={a.t} href={`/chapters/${chap(AUD_CH[i]).slug}`} className="card who rv drill">
                 <b>{a.t}</b>
                 <span>{a.d}</span>
-              </div>
+                <span className="go">Start with Chapter {AUD_CH[i]} →</span>
+              </Link>
             ))}
           </div>
           <div className="filters">
             {SECTORS.map((s) => (
-              <span key={s} className="chip" style={{ cursor: "default" }}>
+              <span key={s} className="chip pop">
                 {s}
               </span>
             ))}

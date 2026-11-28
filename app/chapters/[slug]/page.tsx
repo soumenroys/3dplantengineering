@@ -91,7 +91,9 @@ export default async function ChapterPage({ params }: { params: Promise<{ slug: 
               <small className="mono" style={{ color: "var(--muted)", fontSize: 11, textTransform: "uppercase", letterSpacing: ".08em" }}>Themes</small>
               <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginTop: 10 }}>
                 {c.themes.map((t) => (
-                  <span key={t} className="chip" style={{ cursor: "default" }}>{t}</span>
+                  <Link key={t} className="chip" href={`/chapters?theme=${encodeURIComponent(t)}`} title={`All chapters on ${t}`}>
+                    {t} →
+                  </Link>
                 ))}
               </div>
             </div>

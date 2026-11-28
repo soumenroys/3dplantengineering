@@ -2,7 +2,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { BOOK, CHAPTERS } from "@/lib/book";
+import { BOOK, CHAPTERS, THEMES, type Theme } from "@/lib/book";
 
 export const metadata: Metadata = {
   title: "All nine chapters",
@@ -11,7 +11,10 @@ export const metadata: Metadata = {
   alternates: { canonical: "/chapters" },
 };
 
-export default function ChaptersIndex() {
+export default async function ChaptersIndex({ searchParams }: { searchParams: Promise<{ theme?: string }> }) {
+  const { theme } = await searchParams;
+  const active = THEMES.find((t) => t === theme) as Theme | undefined;
+  const list = active ? CHAPTERS.filter((c) => c.themes.includes(active)) : CHAPTERS;
   return (
     <section className="sec">
       <div className="wrap">
@@ -24,8 +27,24 @@ export default function ChaptersIndex() {
           Each chapter below has its own page with a summary, the key ideas, every section heading and a figure from {BOOK.short}.
         </p>
 
+        <nav className="filters" aria-label="Filter chapters by theme" style={{ marginTop: 22 }}>
+          <Link className={`chip${active ? "" : " on"}`} href="/chapters" scroll={false}>
+            All nine
+          </Link>
+          {THEMES.map((t) => (
+            <Link key={t} className={`chip${active === t ? " on" : ""}`} href={`/chapters?theme=${encodeURIComponent(t)}`} scroll={false}>
+              {t}
+            </Link>
+          ))}
+        </nav>
+        {active && (
+          <p style={{ color: "var(--muted)", margin: "12px 0 0", fontSize: 14 }}>
+            {list.length} chapter{list.length === 1 ? "" : "s"} on {active.toLowerCase()}.
+          </p>
+        )}
+
         <div className="chlist">
-          {CHAPTERS.map((c) => (
+          {list.map((c) => (
             <Link key={c.slug} href={`/chapters/${c.slug}`} className="card chrow rv">
               <div className="chrow-n">{String(c.n).padStart(2, "0")}</div>
               <div>
