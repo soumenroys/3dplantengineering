@@ -69,14 +69,25 @@ export default function BuyPanel() {
       <div className="card main rv">
         <div className="kick">Amazon · 15 countries</div>
         <h3 style={{ margin: "8px 0 2px", fontSize: 22, letterSpacing: "-.02em" }}>Choose your Amazon store</h3>
-        <p style={{ margin: 0, color: "var(--muted)", fontSize: 14 }}>We picked the store nearest to you. Tap another country to switch.</p>
+        <p style={{ margin: 0, color: "var(--muted)", fontSize: 14 }}>Tap your country to open the book on that country&apos;s Amazon. Your nearest store is highlighted.</p>
         <div className="stores" role="group" aria-label="Amazon store">
           {AMAZON.map((a) => (
-            <button key={a.cc} aria-pressed={a.cc === cc} onClick={() => setCc(a.cc)} title={a.domain}>
+            <a
+              key={a.cc}
+              href={withUTM(amazonUrl(a.cc), `buy-${a.cc}`)}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-current={a.cc === cc ? "true" : undefined}
+              onClick={() => {
+                setCc(a.cc);
+                track(`buy_amazon_${a.cc}`);
+              }}
+              title={`Open the book on ${a.domain}`}
+            >
               <em aria-hidden="true">{a.flag}</em>
               {a.name.replace("United States", "USA").replace("United Kingdom", "UK")}
               <small>{a.domain.replace("amazon", "")}</small>
-            </button>
+            </a>
           ))}
         </div>
         <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>

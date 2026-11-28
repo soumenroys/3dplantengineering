@@ -63,7 +63,7 @@ export const OTHER_STORES = [
   },
   {
     name: "Amazon.com",
-    note: "Second Amazon listing (B0F7M239VJ)",
+    note: "Another Amazon.com listing (US store)",
     url: "https://www.amazon.com/dp/B0F7M239VJ",
   },
   {

@@ -220,10 +220,10 @@ img{max-width:100%;height:auto}
 .buy .main{padding:24px}
 .stores{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:16px 0}
 @media(max-width:620px){.stores{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.stores button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font:600 12px var(--display);transition:all .2s}
-.stores button em{font-style:normal;font-size:20px;line-height:1.1}
-.stores button small{font:500 10px var(--mono);color:var(--muted)}
-.stores button[aria-pressed="true"]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--card));box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 16%,transparent)}
+.stores a{text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font:600 12px var(--display);transition:all .2s}
+.stores a em{font-style:normal;font-size:20px;line-height:1.1}
+.stores a small{font:500 10px var(--mono);color:var(--muted)}
+.stores a[aria-current="true"]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--card));box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 16%,transparent)}
 .isbn{font:500 12px var(--mono);color:var(--muted);margin-top:12px}
 .side{display:grid;gap:12px;align-content:start}
 .store-l{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 18px;text-decoration:none;color:inherit;transition:transform .2s,border-color .2s}
@@ -332,3 +332,4 @@ html.fx .ch.rv.fade,.ch.fade{opacity:.28}
 @media(max-width:480px){.brand small{display:none}.brand{font-size:16px}.mbar .btn{padding:10px 14px;font-size:13px;flex-shrink:0}.mbar span{min-width:0}}
 .sitemap .cols>div{min-width:0}
 .sitemap a{overflow-wrap:anywhere}
+.stores a:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow:0 8px 18px color-mix(in srgb,var(--accent) 20%,transparent)}
