@@ -93,6 +93,10 @@ export default async function BlogPost(
           <Link href="/">Home</Link> <span>/</span> <Link href="/blog">Blog</Link>
         </nav>
         <time dateTime={post.date} className="mono" style={{ fontSize: 12, color: "var(--muted)" }}>{formatDateDDMMYYYY(post.date)}</time>
+        <span className="mono" style={{ fontSize: 12, color: "var(--muted)" }}>
+          {" · By "}
+          <a href="https://soumenroy.com" target="_blank" rel="noopener" style={{ color: "var(--accent)" }}>Soumen Roy</a>
+        </span>
         <h1 className="page-h">{post.title}</h1>
         <div className="prose-site" style={{ marginTop: 20 }} dangerouslySetInnerHTML={{ __html: post.content }} />
         <div className="card" style={{ padding: 20, marginTop: 34, display: "flex", flexWrap: "wrap", gap: 12, alignItems: "center", justifyContent: "space-between" }}>

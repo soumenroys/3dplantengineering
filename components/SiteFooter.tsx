@@ -14,6 +14,9 @@ export default function SiteFooter() {
             <a href={PORTFOLIO_URL} target="_blank" rel="noopener" style={{ color: "var(--accent)", fontWeight: 700 }}>
               Soumen Roy · soumenroy.com ↗
             </a>
+            <a href="https://www.linkedin.com/in/sowmenroy/" target="_blank" rel="noopener" style={{ display: "block", marginTop: 6 }}>
+              Soumen Roy on LinkedIn ↗
+            </a>
           </p>
         </div>
         <div>
