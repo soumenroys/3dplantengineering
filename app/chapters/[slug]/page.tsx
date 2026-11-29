@@ -108,7 +108,9 @@ export default async function ChapterPage({ params }: { params: Promise<{ slug: 
           <aside>
             <div className="card" style={{ padding: 20 }}>
               <small className="mono" style={{ color: "var(--muted)", fontSize: 11, textTransform: "uppercase", letterSpacing: ".08em" }}>Read the full chapter</small>
-              <p style={{ margin: "8px 0 14px", color: "var(--ink2)", fontSize: 14 }}>{BOOK.title}, by {BOOK.authors}.</p>
+              <p style={{ margin: "8px 0 14px", color: "var(--ink2)", fontSize: 14 }}>{BOOK.title}, by S. B. Sengupta &amp;{" "}
+                <a href="https://soumenroy.com" target="_blank" rel="noopener" style={{ color: "var(--accent)" }}>Soumen Roy</a>.
+              </p>
               <div style={{ display: "grid", gap: 8 }}>
                 <Link className="btn pri" href="/#buy">Buy in your country</Link>
                 <a className="btn ghost" href={withUTM(amazonUrl("IN"), `chapter-${c.n}`)} target="_blank" rel="noopener">Amazon India</a>
